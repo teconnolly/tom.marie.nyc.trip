@@ -123,7 +123,13 @@ header .sub{animation-delay:.05s}
 .bookmark.saved{background:#111;color:#fff;border-color:#111}
 .savedrow,.expenserow{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:10px 0;font-size:13px}
 .savedrow a{font-weight:600}
+.spend-tabs{display:flex;gap:6px;margin:4px 0 0}
+.spend-tab{border:1px solid var(--line);background:#fff;color:#444;padding:7px 16px;border-radius:99px;cursor:pointer;font-size:13px;transition:background .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease),transform .45s var(--ease)}
+.spend-tab[aria-selected="true"]{background:#111;color:#fff;border-color:#111}
+.spend-tab:hover{transform:translateY(-1px);border-color:#111}
+.spend-tab:focus-visible{outline:1px solid #111;outline-offset:2px}
 .budgettotal{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:14px 0}
+#budgetTogether{margin:8px 0 0}
 .budgettotal strong{font-size:25px;letter-spacing:-.04em}
 .expense-list{margin-top:12px;max-height:220px;overflow:auto}
 .expense-list .expenserow span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -283,13 +289,18 @@ header .sub{animation-delay:.05s}
     </article>
     <article class="card">
       <div class="meta">Trip budget · USD</div><h3>Keep track of spending</h3>
-      <div class="budgettotal"><span class="muted small">Total logged</span><strong id="budgetTotal">$0.00</strong></div>
+      <div class="spend-tabs" role="tablist" aria-label="Whose spending">
+        <button type="button" class="spend-tab" role="tab" data-who="tom" aria-selected="true">Tom</button>
+        <button type="button" class="spend-tab" role="tab" data-who="marie" aria-selected="false">Marie</button>
+      </div>
+      <div class="budgettotal"><span class="muted small" id="budgetLabel">Tom's total</span><strong id="budgetTotal">$0.00</strong></div>
+      <p class="small muted" id="budgetTogether">Together $0.00</p>
       <div class="formgrid">
         <label class="field">Amount (USD)<input id="expenseAmount" type="number" min="0" step="0.01" placeholder="e.g. 48.50"></label>
         <label class="field">Category<select id="expenseCategory"><option>Food &amp; drink</option><option>Transport</option><option>Attractions</option><option>Shopping</option><option>Accommodation</option><option>Other</option></select></label>
         <label class="field wide">What was it for?<input id="expenseNote" placeholder="e.g. Dinner in SoHo"></label>
       </div>
-      <button class="action" id="addExpense">Log expense <span>＋</span></button>
+      <button class="action" id="addExpense"><span id="expenseAction">Log for Tom</span> <span>＋</span></button>
       <div id="expenseList" class="expense-list"></div>
       <p class="small muted">Planning aid only. Amounts are entered in USD; convert to GBP using your bank’s rate separately.</p>
     </article>
@@ -459,17 +470,33 @@ function refreshBookmarks(){
    b.onclick=()=>{const idx=saved.findIndex(s=>s.title===title);if(idx>=0)saved.splice(idx,1);else saved.push({title,url});write('saved',saved);renderSaved();refreshBookmarks();};
  });
 }
+let spendWho='tom';
+const money=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD'});
 function renderExpenses(){
- const total=expenses.reduce((sum,e)=>sum+Number(e.amount),0);
- document.getElementById('budgetTotal').textContent=total.toLocaleString('en-US',{style:'currency',currency:'USD'});
+ const name=spendWho==='marie'?'Marie':'Tom';
+ const mine=expenses.filter(e=>(e.who||'tom')===spendWho);
+ const total=mine.reduce((sum,e)=>sum+Number(e.amount),0);
+ const together=expenses.reduce((sum,e)=>sum+Number(e.amount),0);
+ document.getElementById('budgetLabel').textContent=name+"'s total";
+ document.getElementById('budgetTotal').textContent=money(total);
+ document.getElementById('budgetTogether').textContent='Together '+money(together);
+ document.getElementById('expenseAction').textContent='Log for '+name;
  const box=document.getElementById('expenseList');
- box.innerHTML=expenses.length?expenses.map((e,i)=>`<div class="expenserow"><span>${escapeHtml(e.note||e.category)} <span class="muted">· ${escapeHtml(e.category)}</span></span><span>${Number(e.amount).toLocaleString('en-US',{style:'currency',currency:'USD'})} <button class="remove" data-remove-expense="${i}">×</button></span></div>`).join(''):'<p class="small muted">No expenses logged yet.</p>';
+ box.innerHTML=mine.length?mine.map(e=>{
+   const i=expenses.indexOf(e);
+   return `<div class="expenserow"><span>${escapeHtml(e.note||e.category)} <span class="muted">· ${escapeHtml(e.category)}</span></span><span>${money(e.amount)} <button class="remove" data-remove-expense="${i}">×</button></span></div>`;
+ }).join(''):'<p class="small muted">No expenses logged yet.</p>';
  box.querySelectorAll('[data-remove-expense]').forEach(b=>b.addEventListener('click',()=>{expenses.splice(+b.dataset.removeExpense,1);write('expenses',expenses);renderExpenses()}));
 }
+document.querySelectorAll('.spend-tab').forEach(tab=>tab.addEventListener('click',()=>{
+ spendWho=tab.dataset.who;
+ document.querySelectorAll('.spend-tab').forEach(t=>t.setAttribute('aria-selected',String(t===tab)));
+ renderExpenses();
+}));
 document.getElementById('addExpense').addEventListener('click',()=>{
  const amount=Number(document.getElementById('expenseAmount').value);
  if(!(amount>0)){document.getElementById('expenseAmount').focus();return;}
- expenses.push({amount,category:document.getElementById('expenseCategory').value,note:document.getElementById('expenseNote').value.trim()});
+ expenses.push({who:spendWho,amount,category:document.getElementById('expenseCategory').value,note:document.getElementById('expenseNote').value.trim()});
  write('expenses',expenses);renderExpenses();document.getElementById('expenseAmount').value='';document.getElementById('expenseNote').value='';
 });
 document.getElementById('openRoute').addEventListener('click',()=>{
