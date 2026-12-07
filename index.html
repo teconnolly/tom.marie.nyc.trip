@@ -100,7 +100,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);f
 <header>
   <div class="eyebrow">A shared city guide · December 2026</div>
   <h1>New York<br>with you.</h1>
-  <p class="sub">Tom &amp; Marie · 14—21 December 2026 · New York &amp; New Jersey</p>
+  <p class="sub">Tom &amp; Marie · 14—22 December 2026 · New York &amp; New Jersey</p>
   <div class="hero-map">
     <div class="map-top"><strong>THE CITY &amp; THE JERSEY SIDE</strong><span>Explore the map · Open larger map ↗</span></div>
     <div id="trip-map" role="region" aria-label="Map of New York City and New Jersey"></div>
@@ -122,16 +122,21 @@ footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);f
   <div class="grid">
     <article class="card">
       <div class="meta">Outbound · Monday 14 December</div>
-      <div class="flight"><div><div class="airport">LHR</div><strong>08:00</strong><p class="muted small">London, UK</p></div><div class="flight-mid">UA123<br>Direct</div><div class="right"><div class="airport">EWR</div><strong>10:50</strong><p class="muted small">Newark, NJ</p></div></div>
-      <p class="small muted">Times are local to each airport. Arrival is at Newark Liberty International Airport.</p>
+      <div class="flight"><div><div class="airport">LHR</div><strong>08:00</strong><p class="muted small">London, UK</p></div><div class="flight-mid">UA123<br>7h 50m</div><div class="right"><div class="airport">EWR</div><strong>10:50</strong><p class="muted small">Newark, NJ</p></div></div>
+      <p class="small muted">United Airlines · Basic Economy. Tom 54K · Marie 54L. Arrival is at Newark Liberty International Airport.</p>
     </article>
     <article class="card">
-      <div class="meta">Onward · Monday 21 December</div>
-      <div class="flight"><div><div class="airport">EWR</div><strong>19:25</strong><p class="muted small">Newark, NJ</p></div><div class="flight-mid">UA3507<br>United Express</div><div class="right"><div class="airport">YYZ</div><strong>21:24</strong><p class="muted small">Toronto, Canada</p></div></div>
-      <p class="small muted">Operated by Republic Airways dba United Express. This itinerary continues to Toronto; no London return flight was included.</p>
+      <div class="meta">Connection · Monday 21 December</div>
+      <div class="flight"><div><div class="airport">EWR</div><strong>19:25</strong><p class="muted small">Newark, NJ</p></div><div class="flight-mid">UA3507<br>1h 59m</div><div class="right"><div class="airport">YYZ</div><strong>21:24</strong><p class="muted small">Toronto, Canada</p></div></div>
+      <p class="small muted">Republic Airways, operating as United Express · Basic Economy. Tom 23C · Marie 23D.</p>
+    </article>
+    <article class="card">
+      <div class="meta">Return · Monday 21 December</div>
+      <div class="flight"><div><div class="airport">YYZ</div><strong>23:00</strong><p class="muted small">Toronto, Canada</p></div><div class="flight-mid">UA8412<br>7h 20m</div><div class="right"><div class="airport">LHR</div><strong>11:20</strong><p class="muted small">London, UK · Tue 22</p></div></div>
+      <p class="small muted">Operated by Air Canada · Basic Economy. Seats are not assigned yet. Lands at Heathrow on Tuesday morning.</p>
     </article>
   </div>
-  <div class="note">Allow time for US immigration and baggage collection on arrival. For the EWR departure, check the airline’s recommended airport arrival time and terminal before leaving Manhattan.</div>
+  <div class="note">Allow time for US immigration and baggage collection on arrival. Leave for EWR with a generous buffer before the 19:25 departure. The Toronto connection is the same evening: about 1 hour 36 minutes between landing at 21:24 and the 23:00 departure.</div>
   <div class="section-head" style="margin-top:32px"><div><div class="eyebrow">02 / A simple trip framework</div><h2>Seven nights in the city</h2></div></div>
   <div class="card">
     <div class="day"><div class="day-date">Mon · 14 Dec</div><div><strong>Arrival day</strong><p class="muted">Land at EWR at 10:50. Immigration, transfer, check-in or bag drop, then keep the afternoon flexible.</p><label class="checkrow"><input type="checkbox"> Confirm airport transfer</label><label class="checkrow"><input type="checkbox"> Confirm accommodation check-in / luggage storage</label></div></div>
@@ -141,7 +146,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);f
     <div class="day"><div class="day-date">Fri · 18 Dec</div><div><strong>Brooklyn day</strong><p class="muted">Cross the Brooklyn Bridge, explore DUMBO and Brooklyn Heights.</p></div></div>
     <div class="day"><div class="day-date">Sat · 19 Dec</div><div><strong>Neighbourhood day</strong><p class="muted">Greenwich Village, SoHo, Chinatown or the Lower East Side.</p></div></div>
     <div class="day"><div class="day-date">Sun · 20 Dec</div><div><strong>Open day</strong><p class="muted">Use this for a show, a special meal, shopping or anything missed earlier.</p></div></div>
-    <div class="day"><div class="day-date">Mon · 21 Dec</div><div><strong>Last morning &amp; Toronto flight</strong><p class="muted">Keep the day light, collect bags and travel to EWR with a generous buffer for the 19:25 departure.</p></div></div>
+    <div class="day"><div class="day-date">Mon · 21 Dec</div><div><strong>Last morning, then home</strong><p class="muted">Keep the day light and reach EWR well before 19:25. UA 3507 arrives in Toronto at 21:24. UA 8412 leaves at 23:00 and lands at Heathrow at 11:20 on Tuesday.</p></div></div>
+    <div class="day"><div class="day-date">Tue · 22 Dec</div><div><strong>Arrive London</strong><p class="muted">UA 8412 lands at LHR at 11:20.</p></div></div>
   </div>
   <p class="small muted" style="margin-top:12px">This is a suggested framework, not a booked itinerary. Check seasonal hours and reserve timed-entry attractions in advance.</p>
 </section>
@@ -157,6 +163,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);f
         <option value="2026-12-16">Wed 16 Dec</option><option value="2026-12-17">Thu 17 Dec</option>
         <option value="2026-12-18">Fri 18 Dec</option><option value="2026-12-19">Sat 19 Dec</option>
         <option value="2026-12-20">Sun 20 Dec</option><option value="2026-12-21">Mon 21 Dec</option>
+        <option value="2026-12-22">Tue 22 Dec</option>
       </select></label>
       <label class="field">Time<input id="planTime" type="time" value="10:00"></label>
       <label class="field wide">Plan<input id="planTitle" placeholder="e.g. Book of Mormon — 7:00 pm"></label>
