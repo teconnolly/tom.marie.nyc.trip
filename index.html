@@ -35,16 +35,23 @@ h1{font-size:clamp(34px,6vw,66px);letter-spacing:-.065em;line-height:.98;margin:
 .pin-wrap{background:transparent !important;border:0 !important}
 .pin{box-sizing:border-box;display:block;width:12px;height:12px;margin:3px;border-radius:50%;background:#111;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.28)}
 .pin-home{width:16px;height:16px;margin:1px;background:#fff;box-shadow:0 0 0 5px rgba(17,17,17,.1),0 1px 4px rgba(0,0,0,.22)}
-.leaflet-popup-content-wrapper{border-radius:2px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:0}
-.leaflet-popup-content{margin:11px 13px;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#111}
+.leaflet-popup-content-wrapper{border-radius:3px;box-shadow:0 16px 40px rgba(0,0,0,.16);padding:0;overflow:hidden}
+.leaflet-popup-content{margin:0;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#111}
 .leaflet-popup-tip{box-shadow:none}
+.leaflet-popup-close-button{color:#111 !important;background:#fff;border-radius:50%;width:22px !important;height:22px !important;top:8px !important;right:8px !important;padding:0 !important;font:16px/22px -apple-system,sans-serif !important;box-shadow:0 1px 6px rgba(0,0,0,.22)}
+.map-pop{width:232px}
+.map-preview{display:block;width:100%;height:124px;object-fit:cover;background:#eceae6}
+.map-pop-body{padding:11px 12px 12px}
+.map-pop .kicker{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#686868;margin-bottom:3px}
+.map-pop strong{font-weight:640;font-size:15px}
+.map-pop address{font-style:normal;color:#555;margin-top:3px}
+.map-directions{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;background:#111;color:#fff !important;text-decoration:none;padding:8px 10px;font-size:12px;letter-spacing:.03em;transition:background .4s var(--ease),transform .45s var(--ease)}
+.map-directions:hover{background:#333;transform:translateY(-1px)}
+.map-credit{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#888}
 .leaflet-bar{border:1px solid var(--line) !important;border-radius:2px !important;box-shadow:none !important;overflow:hidden}
 .leaflet-bar a{width:30px;height:30px;line-height:30px;color:#111;background:#fff;border-bottom-color:var(--line);transition:background .35s var(--ease)}
 .leaflet-bar a:hover{background:#f6f6f6}
 .leaflet-control-attribution{background:rgba(255,255,255,.82) !important;font-size:10px !important;color:#888 !important}
-.map-pop .kicker{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#686868;margin-bottom:3px}
-.map-pop strong{font-weight:640}
-.map-pop address{font-style:normal;color:#555;margin-top:3px}
 @media(max-width:700px){#trip-map{height:340px}}
 nav{display:flex;gap:6px;overflow-x:auto;padding:18px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);z-index:5}
 .tab{border:1px solid transparent;background:white;padding:9px 14px;white-space:nowrap;cursor:pointer;color:#555;border-radius:2px}
@@ -313,21 +320,21 @@ header .sub{animation-delay:.05s}
 <script>
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const places = [
-  {id:'home', name:'Home', area:'Jersey City', lat:40.7224, lng:-74.0388, home:true, detail:'485 Marin Blvd, Unit 1228'},
-  {id:'central-park', name:'Central Park', area:'Manhattan', lat:40.7763, lng:-73.9718},
-  {id:'met', name:'The Met', area:'Upper East Side', lat:40.7794, lng:-73.9632},
-  {id:'rockefeller', name:'Top of the Rock', area:'Midtown', lat:40.759, lng:-73.9795},
-  {id:'bryant', name:'Bryant Park', area:'Midtown', lat:40.7536, lng:-73.9832},
-  {id:'times-square', name:'Times Square', area:'Midtown', lat:40.758, lng:-73.9855},
-  {id:'village', name:'West Village', area:'Downtown', lat:40.7358, lng:-74.0036},
-  {id:'soho', name:'SoHo', area:'Downtown', lat:40.7233, lng:-74.002},
-  {id:'chinatown', name:'Chinatown', area:'Downtown', lat:40.7158, lng:-73.9973},
-  {id:'memorial', name:'9/11 Memorial', area:'Downtown', lat:40.7115, lng:-74.0134},
-  {id:'battery', name:'The Battery', area:'Downtown', lat:40.7033, lng:-74.017},
-  {id:'bridge', name:'Brooklyn Bridge', area:'Brooklyn', lat:40.7061, lng:-73.9969},
-  {id:'dumbo', name:'DUMBO', area:'Brooklyn', lat:40.7033, lng:-73.989},
-  {id:'hoboken', name:'Hoboken', area:'New Jersey', lat:40.737, lng:-74.027},
-  {id:'liberty', name:'Liberty State Park', area:'Jersey City', lat:40.703, lng:-74.045}
+  {id:'home', name:'Home', area:'Jersey City', lat:40.7224, lng:-74.0388, home:true, detail:'485 Marin Blvd, Unit 1228', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Jersey_City_skyline%2C_Exchange_Place_waterfront_at_sunset.jpg/330px-Jersey_City_skyline%2C_Exchange_Place_waterfront_at_sunset.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:Jersey_City_skyline,_Exchange_Place_waterfront_at_sunset.jpg'},
+  {id:'central-park', name:'Central Park', area:'Manhattan', lat:40.7763, lng:-73.9718, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Bethesda_Fountain_and_the_Lake%2C_Central_Park%2C_Manhattan%2C_New_York.jpg/330px-Bethesda_Fountain_and_the_Lake%2C_Central_Park%2C_Manhattan%2C_New_York.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:Bethesda_Fountain_and_the_Lake,_Central_Park,_Manhattan,_New_York.jpg'},
+  {id:'met', name:'The Met', area:'Upper East Side', lat:40.7794, lng:-73.9632, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg/330px-Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art_(The_Met)_-_Central_Park,_NYC.jpg'},
+  {id:'rockefeller', name:'Top of the Rock', area:'Midtown', lat:40.759, lng:-73.9795, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/GE_Building_by_David_Shankbone.JPG/330px-GE_Building_by_David_Shankbone.JPG', photoPage:'https://commons.wikimedia.org/wiki/File:GE_Building_by_David_Shankbone.JPG'},
+  {id:'bryant', name:'Bryant Park', area:'Midtown', lat:40.7536, lng:-73.9832, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/New-York_-_Bryant_Park.jpg/330px-New-York_-_Bryant_Park.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:New-York_-_Bryant_Park.jpg'},
+  {id:'times-square', name:'Times Square', area:'Midtown', lat:40.758, lng:-73.9855, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/New_york_times_square-terabass.jpg/330px-New_york_times_square-terabass.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:New_york_times_square-terabass.jpg'},
+  {id:'village', name:'West Village', area:'Downtown', lat:40.7358, lng:-74.0036, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Greenwich_Village_%2827483343909%29.jpg/330px-Greenwich_Village_%2827483343909%29.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:Greenwich_Village_(27483343909).jpg'},
+  {id:'soho', name:'SoHo', area:'Downtown', lat:40.7233, lng:-74.002, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/SoHo_Cast_Iron_Historic_District_035.JPG/330px-SoHo_Cast_Iron_Historic_District_035.JPG', photoPage:'https://commons.wikimedia.org/wiki/File:SoHo_Cast_Iron_Historic_District_035.JPG'},
+  {id:'chinatown', name:'Chinatown', area:'Downtown', lat:40.7158, lng:-73.9973, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Mott_Street%2C_Chinatown%2C_New_York-L1002097.jpg/330px-Mott_Street%2C_Chinatown%2C_New_York-L1002097.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:Mott_Street,_Chinatown,_New_York-L1002097.jpg'},
+  {id:'memorial', name:'9/11 Memorial', area:'Downtown', lat:40.7115, lng:-74.0134, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/9-11_Memorial_and_Museum_%2828815276064%29.jpg/330px-9-11_Memorial_and_Museum_%2828815276064%29.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:9-11_Memorial_and_Museum_(28815276064).jpg'},
+  {id:'battery', name:'The Battery', area:'Downtown', lat:40.7033, lng:-74.017, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Battery_Park.JPG/330px-Battery_Park.JPG', photoPage:'https://commons.wikimedia.org/wiki/File:Battery_Park.JPG'},
+  {id:'bridge', name:'Brooklyn Bridge', area:'Brooklyn', lat:40.7061, lng:-73.9969, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Brooklyn_Bridge_and_the_Lower_Manhattan_skyline_from_Pebble_Beach%2C_New_York.jpg/330px-Brooklyn_Bridge_and_the_Lower_Manhattan_skyline_from_Pebble_Beach%2C_New_York.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_and_the_Lower_Manhattan_skyline_from_Pebble_Beach,_New_York.jpg'},
+  {id:'dumbo', name:'DUMBO', area:'Brooklyn', lat:40.7033, lng:-73.989, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Manhattan_Bridge_from_Washington_Street%2C_Dumbo%2C_Brooklyn%2C_New_York.jpg/330px-Manhattan_Bridge_from_Washington_Street%2C_Dumbo%2C_Brooklyn%2C_New_York.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:Manhattan_Bridge_from_Washington_Street,_Dumbo,_Brooklyn,_New_York.jpg'},
+  {id:'hoboken', name:'Hoboken', area:'New Jersey', lat:40.737, lng:-74.027, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Hoboken_November_2021_010.jpg/330px-Hoboken_November_2021_010.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:Hoboken_November_2021_010.jpg'},
+  {id:'liberty', name:'Liberty State Park', area:'Jersey City', lat:40.703, lng:-74.045, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Manhattan_skyline%2C_as_viewed_from_Liberty_State_Park.jpg/330px-Manhattan_skyline%2C_as_viewed_from_Liberty_State_Park.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:Manhattan_skyline,_as_viewed_from_Liberty_State_Park.jpg'}
 ];
 const map = L.map('trip-map', {
   scrollWheelZoom:false,
@@ -342,9 +349,19 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(map);
 const nav = document.getElementById('map-nav');
 const markers = {};
+function directionsUrl(place){
+  const destination = place.home ? '485 Marin Blvd, Jersey City, NJ 07302' : `${place.lat},${place.lng}`;
+  return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destination) + '&travelmode=transit';
+}
 function placePopup(place){
   const detail = place.detail ? `<address>${escapeHtml(place.detail)}</address>` : '';
-  return `<div class="map-pop"><span class="kicker">${escapeHtml(place.area)}</span><strong>${escapeHtml(place.name)}</strong>${detail}</div>`;
+  const preview = place.photo
+    ? `<img class="map-preview" src="${escapeHtml(place.photo)}" alt="Photograph of ${escapeHtml(place.name)}" width="330" height="176" onerror="this.remove()">`
+    : '';
+  const credit = place.photoPage
+    ? `<a class="map-credit" href="${escapeHtml(place.photoPage)}" target="_blank" rel="noopener">Photo</a>`
+    : '';
+  return `<div class="map-pop">${preview}<div class="map-pop-body"><span class="kicker">${escapeHtml(place.area)}</span><strong>${escapeHtml(place.name)}</strong>${detail}<a class="map-directions" href="${directionsUrl(place)}" target="_blank" rel="noopener">Directions <span>↗</span></a>${credit}</div></div>`;
 }
 places.forEach(place => {
   const icon = L.divIcon({
@@ -355,7 +372,7 @@ places.forEach(place => {
     popupAnchor:[0,-12]
   });
   const marker = L.marker([place.lat, place.lng], {icon, title:place.name, alt:place.name, riseOnHover:true}).addTo(map);
-  marker.bindPopup(() => placePopup(place), {closeButton:true, autoPanPadding:[24,24]});
+  marker.bindPopup(() => placePopup(place), {closeButton:true, autoPanPadding:[28,28], maxWidth:260, minWidth:232, className:'place-popup'});
   marker.bindTooltip(place.name, {direction:'top', offset:[0,-10], opacity:0.96});
   marker.on('click', () => setPressed(place.id));
   markers[place.id] = marker;
