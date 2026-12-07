@@ -34,7 +34,7 @@ h1{font-size:clamp(34px,6vw,66px);letter-spacing:-.065em;line-height:.98;margin:
 .map-chip:focus-visible{outline:1px solid #111;outline-offset:2px}
 .pin-wrap{background:transparent !important;border:0 !important}
 .pin{box-sizing:border-box;display:block;width:12px;height:12px;margin:3px;border-radius:50%;background:#111;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.28)}
-.pin-home{width:16px;height:16px;margin:1px;background:#fff;box-shadow:0 0 0 5px rgba(17,17,17,.1),0 1px 4px rgba(0,0,0,.22)}
+.pin-home{width:auto;height:auto;margin:0;background:none;border:0;box-shadow:none;border-radius:0;font-size:34px;line-height:1;display:block;text-align:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .leaflet-popup-content-wrapper{border-radius:3px;box-shadow:0 16px 40px rgba(0,0,0,.16);padding:0;overflow:hidden}
 .leaflet-popup-content{margin:0;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#111}
 .leaflet-popup-tip{box-shadow:none}
@@ -320,7 +320,7 @@ header .sub{animation-delay:.05s}
 <script>
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const places = [
-  {id:'home', name:'Home', area:'Jersey City', lat:40.7224, lng:-74.0388, home:true, detail:'485 Marin Blvd, Unit 1228', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Jersey_City_skyline%2C_Exchange_Place_waterfront_at_sunset.jpg/330px-Jersey_City_skyline%2C_Exchange_Place_waterfront_at_sunset.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:Jersey_City_skyline,_Exchange_Place_waterfront_at_sunset.jpg'},
+  {id:'home', name:'Home', area:'Jersey City', lat:40.7266881, lng:-74.0403116, home:true, detail:'485 Marin Blvd, Unit 1228, Jersey City, NJ 07302', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Jersey_City_skyline%2C_Exchange_Place_waterfront_at_sunset.jpg/330px-Jersey_City_skyline%2C_Exchange_Place_waterfront_at_sunset.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:Jersey_City_skyline,_Exchange_Place_waterfront_at_sunset.jpg'},
   {id:'central-park', name:'Central Park', area:'Manhattan', lat:40.7763, lng:-73.9718, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Bethesda_Fountain_and_the_Lake%2C_Central_Park%2C_Manhattan%2C_New_York.jpg/330px-Bethesda_Fountain_and_the_Lake%2C_Central_Park%2C_Manhattan%2C_New_York.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:Bethesda_Fountain_and_the_Lake,_Central_Park,_Manhattan,_New_York.jpg'},
   {id:'met', name:'The Met', area:'Upper East Side', lat:40.7794, lng:-73.9632, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg/330px-Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art_(The_Met)_-_Central_Park,_NYC.jpg'},
   {id:'rockefeller', name:'Top of the Rock', area:'Midtown', lat:40.759, lng:-73.9795, photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/GE_Building_by_David_Shankbone.JPG/330px-GE_Building_by_David_Shankbone.JPG', photoPage:'https://commons.wikimedia.org/wiki/File:GE_Building_by_David_Shankbone.JPG'},
@@ -350,7 +350,7 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 const nav = document.getElementById('map-nav');
 const markers = {};
 function directionsUrl(place){
-  const destination = place.home ? '485 Marin Blvd, Jersey City, NJ 07302' : `${place.lat},${place.lng}`;
+  const destination = place.home ? '485 Marin Blvd, Unit 1228, Jersey City, NJ 07302' : `${place.lat},${place.lng}`;
   return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destination) + '&travelmode=transit';
 }
 function placePopup(place){
@@ -364,16 +364,12 @@ function placePopup(place){
   return `<div class="map-pop">${preview}<div class="map-pop-body"><span class="kicker">${escapeHtml(place.area)}</span><strong>${escapeHtml(place.name)}</strong>${detail}<a class="map-directions" href="${directionsUrl(place)}" target="_blank" rel="noopener">Directions <span>↗</span></a>${credit}</div></div>`;
 }
 places.forEach(place => {
-  const icon = L.divIcon({
-    className:'pin-wrap',
-    html:`<span class="pin${place.home ? ' pin-home' : ''}"></span>`,
-    iconSize:[18,18],
-    iconAnchor:[9,9],
-    popupAnchor:[0,-12]
-  });
-  const marker = L.marker([place.lat, place.lng], {icon, title:place.name, alt:place.name, riseOnHover:true}).addTo(map);
+  const icon = place.home
+    ? L.divIcon({className:'pin-wrap', html:'<span class="pin pin-home">📍</span>', iconSize:[36,42], iconAnchor:[18,38], popupAnchor:[0,-36]})
+    : L.divIcon({className:'pin-wrap', html:'<span class="pin"></span>', iconSize:[18,18], iconAnchor:[9,9], popupAnchor:[0,-12]});
+  const marker = L.marker([place.lat, place.lng], {icon, title:place.home ? '📍 Home, 485 Marin Blvd, Unit 1228' : place.name, alt:place.home ? 'Apartment at 485 Marin Blvd' : place.name, riseOnHover:true, zIndexOffset:place.home ? 800 : 0}).addTo(map);
   marker.bindPopup(() => placePopup(place), {closeButton:true, autoPanPadding:[28,28], maxWidth:260, minWidth:232, className:'place-popup'});
-  marker.bindTooltip(place.name, {direction:'top', offset:[0,-10], opacity:0.96});
+  marker.bindTooltip(place.home ? '📍 Home' : place.name, {direction:'top', offset:[0, place.home ? -34 : -10], opacity:0.96});
   marker.on('click', () => setPressed(place.id));
   markers[place.id] = marker;
 });
